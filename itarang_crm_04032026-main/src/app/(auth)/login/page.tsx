@@ -113,7 +113,7 @@ export default function LoginPage() {
                                 <div className="w-full border-t border-gray-200" />
                             </div>
                             <div className="relative flex justify-center text-sm">
-                                <span className="px-2 bg-white text-gray-500">Don't have an account? <button formAction={signup} className="font-medium text-blue-600 hover:text-blue-500">Create one</button></span>
+                                <span className="px-2 bg-white text-gray-500">Don't have an account? <button type="submit" formAction={signup} className="font-medium text-blue-600 hover:text-blue-500">Create one</button></span>
                             </div>
                         </div>
                     </form>

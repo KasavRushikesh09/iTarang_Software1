@@ -1511,3 +1511,18 @@ export const dealerOnboardingsRelations = relations(dealerOnboardings, ({
   }),
 }));
 
+export const dealerDocuments = pgTable("dealer_documents",{
+
+id: text("id").primaryKey(),
+
+dealer_id: text("dealer_id"),
+
+document_type: text("document_type"),
+
+file_url: text("file_url"),
+
+status: text("status"),
+
+created_at: timestamp("created_at").defaultNow()
+
+})

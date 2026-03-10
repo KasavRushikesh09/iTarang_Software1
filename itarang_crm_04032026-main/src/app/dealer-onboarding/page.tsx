@@ -1,88 +1,74 @@
 "use client"
 
-import {useState,useEffect} from "react"
+import { useState, useEffect } from "react"
 
 import Stepper from "@/components/onboarding/Stepper"
-import CompanyStep from "@/components/onboarding/steps/CompanyStep"
-import ComplianceStep from "@/components/onboarding/steps/ComplianceStep"
-import OwnershipStep from "@/components/onboarding/steps/OwnershipStep"
-import FinanceStep from "@/components/onboarding/steps/FinanceStep"
-import AgreementStep from "@/components/onboarding/steps/AgreementStep"
-import ReviewStep from "@/components/onboarding/steps/ReviewStep"
-
 import SummaryPanel from "@/components/onboarding/SummaryPanel"
-import {autosaveDraft} from "@/lib/onboarding/autosave"
 
-export default function Page(){
+import CompanyStep from "@/components/onboarding/CompanyStep"
 
-const [step,setStep]=useState(0)
+import { autoSave } from "@/lib/onboarding/autosave"
 
-const [form,setForm]=useState({})
+export default function DealerOnboarding() {
 
-useEffect(()=>{
+  const [step, setStep] = useState(1)
 
-const interval=setInterval(()=>{
+  const [form, setForm] = useState({
+    companyName: "",
+    companyType: "",
+    gst: "",
+    pan: "",
+    financeEnabled: false
+  })
 
-autosaveDraft(form)
+  function next() {
+    setStep((prev) => prev + 1)
+  }
 
-},4000)
+  useEffect(() => {
 
-return()=>clearInterval(interval)
+    const interval = setInterval(() => {
+      autoSave(form)
+    }, 10000)
 
-},[form])
+    return () => clearInterval(interval)
 
-const steps=[
-<CompanyStep form={form} setForm={setForm}/>,
-<ComplianceStep form={form} setForm={setForm}/>,
-<OwnershipStep form={form} setForm={setForm}/>,
-<FinanceStep form={form} setForm={setForm}/>,
-<AgreementStep form={form}/>,
-<ReviewStep form={form}/>
-]
+  }, [form])
 
-return(
+  return (
 
-<div className="max-w-7xl mx-auto px-8 py-10">
+    <div className="min-h-screen bg-[#F5F7FA]">
 
-<Stepper step={step}/>
 
-<div className="grid grid-cols-1 lg:grid-cols-3 gap-8 mt-8">
+      <div className="max-w-7xl mx-auto px-6 py-8">
 
-<div className="lg:col-span-2 card">
+        <Stepper step={step} />
 
-{steps[step]}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 mt-8">
 
-<div className="flex justify-between mt-10">
+          <div className="lg:col-span-8">
 
-<button
-onClick={()=>setStep(step-1)}
-disabled={step===0}
-className="border px-4 py-2 rounded"
->
+            {step === 1 &&
+              <CompanyStep
+                form={form}
+                setForm={setForm}
+                next={next}
+              />
+            }
 
-Back
+          </div>
 
-</button>
+          <div className="lg:col-span-4">
 
-<button
-onClick={()=>setStep(step+1)}
-className="button-primary"
->
+            <SummaryPanel form={form} step={step} />
 
-Next
+          </div>
 
-</button>
+        </div>
 
-</div>
+      </div>
 
-</div>
+    </div>
 
-<SummaryPanel form={form}/>
-
-</div>
-
-</div>
-
-)
-
+  )
 }

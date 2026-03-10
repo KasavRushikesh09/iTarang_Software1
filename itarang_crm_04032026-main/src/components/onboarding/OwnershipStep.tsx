@@ -1,60 +1,33 @@
-"use client"
+import { DealerForm } from "@/lib/onboarding/types"
 
-export default function OwnershipStep({form,setForm}:any){
-
-if(form.companyType==="Sole Proprietorship"){
-
-return(
-
-<div className="space-y-4">
-
-<input
-placeholder="Owner Name"
-className="border p-3 rounded w-full"
-/>
-
-<input
-placeholder="Owner Email"
-className="border p-3 rounded w-full"
-/>
-
-</div>
-
-)
-
+type Props = {
+  form: DealerForm
+  setForm: React.Dispatch<React.SetStateAction<DealerForm>>
+  next: () => void
+  back: () => void
 }
 
-if(form.companyType==="Partnership Firm"){
+export default function OwnershipStep({next,back}:Props){
 
 return(
 
-<div>
+<div className="card">
 
-<h3 className="font-medium mb-4">
-Partners
-</h3>
+<h2 className="text-lg font-semibold mb-4">
+Ownership Details
+</h2>
 
-<button
-className="bg-[#1F5C8F] text-white px-4 py-2 rounded"
->
+<div className="flex gap-3 mt-6">
 
-+ Add Partner
+<button onClick={back} className="btn-secondary">
+Back
+</button>
 
+<button onClick={next} className="btn-primary">
+Next
 </button>
 
 </div>
-
-)
-
-}
-
-return(
-
-<div>
-
-<h3 className="font-medium">
-Directors
-</h3>
 
 </div>
 

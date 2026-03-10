@@ -1,37 +1,26 @@
-export type CompanyType =
-  | "Sole Proprietorship"
-  | "Partnership Firm"
-  | "Private Limited Firm"
-
-export interface DealerOnboardingForm {
-  companyName: string
-  companyType: CompanyType
-  gstNumber: string
-  panNumber: string
-  address: string
-
-  ownerName?: string
-  ownerEmail?: string
-  ownerPhone?: string
-
-  partners?: Partner[]
-  directors?: Director[]
-
-  financeEnabled: boolean
-
-  financeContactName?: string
-  financeContactPhone?: string
-  financeContactEmail?: string
+export interface Owner {
+  name?: string
+  phone?: string
+  email?: string
 }
 
-export interface Partner {
-  name: string
-  email: string
-  phone: string
-}
+export interface DealerForm{
 
-export interface Director {
-  name: string
-  email: string
-  phone: string
+companyName:string
+companyType:string
+address:string
+gst:string
+pan:string
+
+gstFile?:File
+panFile?:File
+
+itr?:File
+bankStatement?:File
+cheques?:File
+photo?:File
+udyam?:File
+
+financeEnabled:boolean
+
 }

@@ -1,39 +1,46 @@
-"use client"
+import { DealerForm } from "@/lib/onboarding/types"
 
-export default function FinanceStep({form,setForm}:any){
+type Props = {
+  form: DealerForm
+  setForm: React.Dispatch<React.SetStateAction<DealerForm>>
+  next: () => void
+  back: () => void
+}
+
+export default function FinanceStep({form,setForm,next,back}:Props){
 
 return(
 
-<div className="space-y-6">
+<div className="card">
 
-<h2 className="text-lg font-semibold">
-
+<h2 className="text-lg font-semibold mb-4">
 Finance Enablement
-
 </h2>
 
-<div className="flex gap-4">
-
 <button
-className={`border p-4 rounded ${
-form.financeEnabled?"bg-[#1F5C8F] text-white":""
-}`}
-onClick={()=>setForm({...form,financeEnabled:true})}
+className="btn-primary"
+onClick={()=>{
+setForm({...form,financeEnabled:true})
+next()
+}}
 >
-
 Enable Finance
-
 </button>
 
 <button
-className={`border p-4 rounded ${
-!form.financeEnabled?"bg-[#1F5C8F] text-white":""
-}`}
-onClick={()=>setForm({...form,financeEnabled:false})}
+className="btn-secondary ml-4"
+onClick={()=>{
+setForm({...form,financeEnabled:false})
+next()
+}}
 >
+Skip
+</button>
 
-No Finance
+<div className="mt-6">
 
+<button onClick={back} className="btn-secondary">
+Back
 </button>
 
 </div>

@@ -1,24 +1,37 @@
-"use client"
+import { DealerForm } from "@/lib/onboarding/types"
 
-export default function AgreementStep(){
+type Props = {
+  form: DealerForm
+  setForm: React.Dispatch<React.SetStateAction<DealerForm>>
+  next: () => void
+  back: () => void
+}
+
+export default function AgreementStep({next,back}:Props){
 
 return(
 
-<div className="space-y-6">
+<div className="card">
 
-<h2 className="text-lg font-semibold">
-
-Dealer Finance Agreement
-
+<h2 className="text-lg font-semibold mb-4">
+Dealer Agreement
 </h2>
 
-<button
-className="bg-[#1F5C8F] text-white px-6 py-2 rounded"
->
+<p className="text-sm text-gray-500">
+Generate agreement via Signzy
+</p>
 
-Generate Agreement
+<div className="flex gap-3 mt-6">
 
+<button onClick={back} className="btn-secondary">
+Back
 </button>
+
+<button onClick={next} className="btn-primary">
+Next
+</button>
+
+</div>
 
 </div>
 

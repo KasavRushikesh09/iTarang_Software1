@@ -1,36 +1,40 @@
-"use client"
-
-export default function Stepper({ step }: { step:number }){
-
 const steps=[
 "Company",
-"Compliance",
+"Documents",
 "Ownership",
 "Finance",
 "Agreement",
 "Review"
 ]
 
-return(
-
-<div className="bg-white border-b border-[#E3E8EF] p-6 flex gap-6">
-
-{steps.map((s,i)=>{
-
-const active=i<=step
+export default function Stepper({step}:{step:number}){
 
 return(
 
-<div key={i} className="flex items-center gap-2">
+<div className="flex justify-between items-center relative">
 
-<div className={`w-8 h-8 rounded-full flex items-center justify-center
-${active?"bg-[#1F5C8F] text-white":"bg-gray-200"}`}>
+<div className="absolute top-4 left-0 right-0 h-[2px] bg-gray-200"/>
 
-{i+1}
+{steps.map((label,i)=>{
 
+const s=i+1
+
+return(
+
+<div key={i} className="flex flex-col items-center relative z-10">
+
+<div
+className={`w-9 h-9 rounded-full flex items-center justify-center text-sm font-medium transition
+${step>=s
+?"bg-[#1F5C8F] text-white"
+:"bg-gray-200 text-gray-600"}`}
+>
+{s}
 </div>
 
-<span className="text-sm">{s}</span>
+<span className="text-xs mt-2 text-gray-600">
+{label}
+</span>
 
 </div>
 
